@@ -4,6 +4,8 @@ import com.talel.ecomsuivi.dto.BrandRequestDTO;
 import com.talel.ecomsuivi.dto.BrandResponseDTO;
 import com.talel.ecomsuivi.service.BrandService;
 import jakarta.validation.Valid;
+
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -19,6 +21,7 @@ public class BrandController {
     }
 
     @PostMapping
+    @PreAuthorize("hasRole('ADMIN')")
     public BrandResponseDTO create(@Valid @RequestBody BrandRequestDTO dto) {
         return brandService.create(dto);
     }
